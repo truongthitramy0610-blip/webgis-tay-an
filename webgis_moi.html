@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Tây An – Giới Thiệu &amp; Quản Lý Thông Tin Thửa Đất | ĐH Quy Nhơn</title>
+  <link rel="icon" href="Logo Đại học Quy Nhơn.svg" type="image/svg+xml" />
+  <!-- Thư viện CSS của Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- File CSS giao diện của nhóm -->
+  <link rel="stylesheet" href="mau.css" />
+</head>
+<body>
+
+  <!-- ==================== ĐẦU TRANG (HEADER) ==================== -->
+  <header class="site-header">
+    <div class="container header-wrap">
+      <img src="Logo Đại học Quy Nhơn.svg" alt="Logo Trường Đại học Quy Nhơn" class="logo" />
+      <div class="brand-text">
+        <span class="school-sub">TRƯỜNG ĐẠI HỌC QUY NHƠN</span>
+        <h1>QUY NHON UNIVERSITY</h1>
+        <p>Khoa Khoa học Tự nhiên • Thực hành Hệ thống Thông tin Địa lý Trực tuyến • Nhóm 4</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== THANH MENU ==================== -->
+  <nav class="navbar">
+    <div class="container">
+      <ul class="nav-menu">
+        <li><a href="#trang-chu" class="active">TRANG CHỦ</a></li>
+        <li><a href="#gioi-thieu">GIỚI THIỆU</a></li>
+        <li><a href="#thanh-vien">DANH SÁCH THÀNH VIÊN</a></li>
+        <li><a href="#webgis" id="navBanDo">BẢN ĐỒ THỬA ĐẤT</a></li>
+        <li><a href="#webgis" id="navBangThuocTinh">BẢNG THUỘC TÍNH</a></li>
+        <li><a href="#lien-he">LIÊN HỆ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== BANNER TRANG CHỦ ==================== -->
+  <section id="trang-chu" class="hero-banner">
+    <div class="container">
+      <span class="hero-badge">SẢN PHẨM THỰC HÀNH WEBGIS • NHÓM 4 • ĐỊA BÀN TÂY AN</span>
+      <h2>WEBGIS GIỚI THIỆU THÔNG TIN THỬA ĐẤT TÂY AN</h2>
+      <p class="hero-sub">
+        Hệ thống thông tin địa lý trực tuyến hỗ trợ tra cứu vị trí, ranh giới và bảng thuộc tính các thửa đất tại khu vực Tây An trên nền tảng dữ liệu Tile &amp; Leaflet.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="container main-content">
+
+    <!-- MỤC 1: GIỚI THIỆU -->
+    <section id="gioi-thieu" class="card">
+      <div class="section-header">
+        <h2>1. Giới thiệu địa bàn Tây An &amp; Đề tài WebGIS</h2>
+        <span class="tag">Khu vực Tây An • Zoom 13 – 17</span>
+      </div>
+      <div class="intro-layout">
+        <div class="intro-desc">
+          <p>
+            <strong>1. Tây An</strong> là địa bàn có vị trí thuận lợi ở khu vực phía Đông huyện Tây Sơn cũ, tỉnh Bình Định, nằm dọc theo các tuyến giao thông huyết mạch như Quốc lộ 19B và Tỉnh lộ 639B. Với địa hình đồng bằng xen lẫn gò đồi thấp, địa phương có điều kiện thuận lợi để phát triển sản xuất nông nghiệp lúa nước, trồng cây lâu năm, tiểu thủ công nghiệp và từng bước mở rộng khu dân cư nông thôn. Tây An có truyền thống lịch sử, văn hóa lâu đời cùng mạng lưới giao thông kết nối thông suốt với các khu vực lân cận, tạo tiền đề thúc đẩy phát triển kinh tế – xã hội và hoàn thiện cơ sở hạ tầng. Hiện nay, theo sắp xếp đơn vị hành chính cấp xã, địa bàn xã Tây An cũ thuộc <strong>xã Bình Hiệp, tỉnh Gia Lai</strong>.
+          </p>
+          <p>
+            <strong>2. Website</strong> được <strong>Nhóm 4 (Khoa Khoa học Tự nhiên – Trường Đại học Quy Nhơn)</strong> xây dựng nhằm giới thiệu và trực quan hóa dữ liệu thông tin thửa đất tại khu vực <strong>Tây An</strong> thông qua công nghệ Hệ thống thông tin địa lý trên nền tảng web (WebGIS), giúp người dùng dễ dàng quan sát, phóng to/thu nhỏ (mức Zoom 13 – 17), đối chiếu ranh giới thửa đất với bản đồ nền vệ tinh/đường phố và tra cứu trực tiếp trong bảng thuộc tính.
+          </p>
+        </div>
+        <div class="intro-highlights">
+          <div class="hl-item">
+            <strong>Bản đồ đa lớp trực quan</strong>
+            <span>Chuyển đổi linh hoạt Google Đường phố, Google Vệ tinh, Esri Vệ tinh, CartoDB.</span>
+          </div>
+          <div class="hl-item">
+            <strong>Dữ liệu Tile Tây An (Zoom 13–17)</strong>
+            <span>Hiển thị rõ ranh giới và ký hiệu loại đất từng thửa trên toàn địa bàn.</span>
+          </div>
+          <div class="hl-item">
+            <strong>Bảng thuộc tính &amp; Tra cứu nhanh</strong>
+            <span>Tìm kiếm theo mã thửa (thuaid), số tờ bản đồ, số thửa và phóng tới đúng vị trí trên bản đồ.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 2: DANH SÁCH THÀNH VIÊN -->
+    <section id="thanh-vien" class="card">
+      <div class="section-header">
+        <h2>2. Danh sách thành viên Nhóm 4</h2>
+        <span class="tag">Nhóm 4 • 8 Thành viên • Khoa Khoa học Tự nhiên</span>
+      </div>
+      <div class="table-wrap">
+        <table class="member-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Khoa</th>
+              <th>Trường</th>
+              <th>Nhiệm vụ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Võ Công Hậu</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td><strong>Nhóm trưởng</strong> • Điều phối &amp; Chuẩn hóa dữ liệu</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Trương Thị Trà My</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Thiết kế giao diện &amp; Tổng hợp nội dung</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Trương Thành Nghĩa</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Xử lý dữ liệu không gian &amp; Tile bản đồ</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Trần Tấn Bình</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Lập trình bản đồ WebGIS (Leaflet)</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Trần Khánh Huyền</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Thiết kế chú giải &amp; Biên tập dữ liệu</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>Nguyễn Đình Ngân</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Kiểm thử chức năng &amp; Tọa độ bản đồ</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>Bùi Xuân Huy</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Hoàn thiện báo cáo &amp; Tài liệu hướng dẫn</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>Nguyễn Đặng Tiêu Kỳ</strong></td>
+              <td>Khoa Khoa học Tự nhiên</td>
+              <td>Trường Đại học Quy Nhơn</td>
+              <td>Rà soát dữ liệu thuộc tính &amp; Hỗ trợ kiểm thử</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MỤC 3: NỘI DUNG WEBGIS -->
+    <section id="webgis" class="card">
+      <div class="section-header">
+        <h2>3. Nội dung WebGIS thửa đất Tây An</h2>
+        <span class="tag">EPSG:4326 (WGS 84) • 108.984°E – 109.026°E</span>
+      </div>
+
+      <!-- Thanh công cụ chuyển đổi Bản đồ / Bảng -->
+      <div class="map-toolbar">
+        <div class="tool-left">
+          <button type="button" id="btnResetView" class="btn btn-primary">Về vùng Tây An</button>
+          <button type="button" id="btnShowTable" class="btn btn-danger">Bảng thuộc tính thửa đất</button>
+        </div>
+        <div class="tool-right" id="mapOnlyTools">
+          <label class="opacity-box">
+            Độ mờ lớp đất:
+            <input type="range" id="opacityRange" min="0.2" max="1" step="0.05" value="0.9" />
+          </label>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ 1: BẢN ĐỒ + CHÚ GIẢI (Mặc định hiển thị) -->
+      <div id="mapViewContainer" class="webgis-body">
+        <div class="map-box">
+          <div id="map"></div>
+          <div id="coordBar" class="coord-bar">Tọa độ trỏ chuột: --, -- | Mức Zoom: 15</div>
+        </div>
+
+        <aside class="map-sidebar">
+          <div class="side-panel">
+            <h3>Thông tin vị trí / Loại đất</h3>
+            <div id="thongtin" class="info-content">
+              Nhấp trực tiếp vào một thửa đất trên bản đồ để xem thông tin chi tiết, hoặc nhấp vào từng ký hiệu ở bảng chú giải bên dưới để xem tên loại đất.
+            </div>
+          </div>
+
+          <div class="side-panel">
+            <h3>Chú giải ký hiệu loại đất</h3>
+            <div class="legend-list" id="legendList">
+              <div class="legend-item" data-code="LUC" data-name="Đất chuyên trồng lúa nước"><span class="color-dot" style="background:#e7f59c;"></span><span><b>LUC</b> – Lúa nước</span></div>
+              <div class="legend-item" data-code="LUK" data-name="Đất trồng lúa nước còn lại"><span class="color-dot" style="background:#eef7a8;"></span><span><b>LUK</b> – Lúa còn lại</span></div>
+              <div class="legend-item" data-code="ONT" data-name="Đất ở tại nông thôn"><span class="color-dot" style="background:#59b79c;"></span><span><b>ONT</b> – Ở nông thôn</span></div>
+              <div class="legend-item" data-code="ODT" data-name="Đất ở tại đô thị"><span class="color-dot" style="background:#f59e0b;"></span><span><b>ODT</b> – Ở đô thị</span></div>
+              <div class="legend-item" data-code="NTD" data-name="Đất làm nghĩa trang, nghĩa địa"><span class="color-dot" style="background:#a6d99c;"></span><span><b>NTD</b> – Nghĩa trang</span></div>
+              <div class="legend-item" data-code="MNC" data-name="Đất có mặt nước chuyên dùng"><span class="color-dot" style="background:#38bdf8;"></span><span><b>MNC</b> – Mặt nước CD</span></div>
+              <div class="legend-item" data-code="HNK" data-name="Đất trồng cây hàng năm khác"><span class="color-dot" style="background:#9c0038;"></span><span><b>HNK</b> – Hàng năm khác</span></div>
+              <div class="legend-item" data-code="CLN" data-name="Đất trồng cây lâu năm"><span class="color-dot" style="background:#f9d87c;"></span><span><b>CLN</b> – Cây lâu năm</span></div>
+              <div class="legend-item" data-code="SKC" data-name="Đất cơ sở sản xuất phi nông nghiệp"><span class="color-dot" style="background:#2d89bd;"></span><span><b>SKC</b> – Sản xuất phi NN</span></div>
+              <div class="legend-item" data-code="BCS" data-name="Đất bằng chưa sử dụng"><span class="color-dot" style="background:#b0003a;"></span><span><b>BCS</b> – Chưa sử dụng</span></div>
+              <div class="legend-item" data-code="DGT" data-name="Đất giao thông"><span class="color-dot" style="background:#d63447;"></span><span><b>DGT</b> – Giao thông</span></div>
+              <div class="legend-item" data-code="DTL" data-name="Đất thủy lợi"><span class="color-dot" style="background:#f26b3a;"></span><span><b>DTL</b> – Thủy lợi</span></div>
+              <div class="legend-item" data-code="TON" data-name="Đất cơ sở tôn giáo"><span class="color-dot" style="background:#574b90;"></span><span><b>TON</b> – Tôn giáo</span></div>
+              <div class="legend-item" data-code="RSM" data-name="Đất rừng sản xuất"><span class="color-dot" style="background:#55b394;"></span><span><b>RSM</b> – Rừng sản xuất</span></div>
+              <div class="legend-item" data-code="TIN" data-name="Đất cơ sở tín ngưỡng"><span class="color-dot" style="background:#2f75b5;"></span><span><b>TIN</b> – Tín ngưỡng</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- CHẾ ĐỘ 2: TRA CỨU + BẢNG THUỘC TÍNH (Mặc định ẩn) -->
+      <div id="tableViewContainer" class="webgis-layout" style="display: none;">
+        <div class="tracuu-panel">
+          <div class="tracuu-header">
+            <h3>Tra cứu thửa đất</h3>
+            <button type="button" class="tracuu-reset" id="btnResetTraCuu">Làm mới</button>
+          </div>
+
+          <input type="text" id="inputIdThua" class="tracuu-input" placeholder="Nhập mã thửa (thuaid)..." />
+          <div class="tracuu-row">
+            <input type="text" id="inputLoaiDat" class="tracuu-input" placeholder="Số tờ bản đồ" />
+            <input type="text" id="inputDoiTuong" class="tracuu-input" placeholder="Số thửa" />
+          </div>
+
+          <div class="tracuu-actions">
+            <button type="button" class="tracuu-btn primary" id="btnTimTheoId">Tìm theo mã thửa</button>
+            <button type="button" class="tracuu-btn" id="btnTimThuocTinh">Tìm tờ / thửa</button>
+          </div>
+
+          <div class="tracuu-subhead">
+            <span>KẾT QUẢ TRA CỨU</span>
+            <span id="resultCount">Chưa tìm kiếm</span>
+          </div>
+          <div id="resultsList" class="results-list">
+            <div class="empty-msg">Nhập mã thửa hoặc số tờ và số thửa để tra cứu, hoặc bấm trực tiếp vào thửa đất trên bản đồ / dòng trong bảng.</div>
+          </div>
+
+          <div id="selectedParcelInfo" class="selected-info">
+            <h4>THÔNG TIN THỬA ĐẤT ĐANG CHỌN</h4>
+            <div class="empty-msg">Chưa có thửa đất được chọn.</div>
+          </div>
+        </div>
+
+        <div id="bang-thuoc-tinh" class="bang-thuoctinh"></div>
+      </div>
+    </section>
+
+    <!-- MỤC 4: LIÊN HỆ -->
+    <section id="lien-he" class="card">
+      <div class="section-header">
+        <h2>4. Liên hệ</h2>
+        <span class="tag">Trường Đại học Quy Nhơn</span>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <p><strong>Trường:</strong> Trường Đại học Quy Nhơn (Quy Nhon University)</p>
+          <p><strong>Đơn vị học tập:</strong> Khoa Khoa học Tự nhiên</p>
+          <p><strong>Nhóm thực hiện:</strong> Nhóm 4 – Nhóm sinh viên thực hành WebGIS Tây An</p>
+          <p><strong>Địa chỉ:</strong> 170 An Dương Vương, TP. Quy Nhơn, Tỉnh Bình Định</p>
+          <p><strong>Website trường:</strong> <a href="https://qnu.edu.vn/" target="_blank">https://qnu.edu.vn/</a></p>
+        </div>
+        <div class="contact-frame">
+          <iframe src="https://qnu.edu.vn/" title="Cổng thông tin Trường Đại học Quy Nhơn"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>WebGIS Giới Thiệu Thông Tin Thửa Đất Khu Vực Tây An</strong></p>
+      <p>Nhóm 4 • Khoa Khoa học Tự nhiên – Trường Đại học Quy Nhơn</p>
+    </div>
+  </footer>
+
+  <!-- Nạp thư viện Leaflet, dữ liệu GeoJSON và file xử lý JS (giữ đúng thứ tự) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="tayan_geojson.js"></script>
+  <script src="bandonen.js"></script>
+</body>
+</html>

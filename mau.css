@@ -1,0 +1,203 @@
+/* =========================================================================
+   BẢNG MÀU CHỦ ĐẠO (Sửa màu ở đây để đổi nhanh toàn bộ trang web)
+   ========================================================================= */
+:root {
+  --mau-do-chinh: #8b1218;     /* Nền đầu trang */
+  --mau-do-dam: #720c11;       /* Nền thanh menu */
+  --mau-xanh-chinh: #0b3975;   /* Tiêu đề, nút chính, tiêu đề bảng */
+  --mau-vang-nhan: #f5d77f;    /* Chữ nổi bật trên banner & menu */
+  --mau-nen-trang: #f3f5f8;    /* Nền xám nhạt toàn trang */
+  --mau-chu: #1e293b;          /* Màu chữ nội dung */
+}
+
+/* ==================== CÀI ĐẶT CHUNG ==================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--mau-nen-trang);
+  color: var(--mau-chu);
+  line-height: 1.6;
+}
+.container { width: 92%; max-width: 1200px; margin: 0 auto; }
+
+/* ==================== ĐẦU TRANG & MENU ==================== */
+.site-header { background-color: var(--mau-do-chinh); color: #ffffff; padding: 14px 0; }
+.header-wrap { display: flex; align-items: center; gap: 16px; }
+.logo {
+  width: 62px; height: 62px; background: #ffffff; border-radius: 50%;
+  padding: 3px; object-fit: contain; flex-shrink: 0;
+}
+.school-sub { display: block; font-size: 12px; font-weight: 600; color: #f3d4d6; letter-spacing: 0.6px; }
+.brand-text h1 { font-size: 21px; font-weight: 800; text-transform: uppercase; margin: 2px 0; }
+.brand-text p { font-size: 13.5px; color: #fbeaea; }
+
+.navbar {
+  background-color: var(--mau-do-dam);
+  position: sticky; top: 0; z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.nav-menu { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+.nav-menu a {
+  display: block; padding: 13px 18px; color: #ffffff; text-decoration: none;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-menu a:hover, .nav-menu a.active { background-color: #961c22; color: var(--mau-vang-nhan); }
+
+/* ==================== BANNER TRANG CHỦ ==================== */
+.hero-banner {
+  background: linear-gradient(135deg, #072d63 0%, #0d438a 60%, #1252a3 100%);
+  color: #ffffff; padding: 36px 0 54px;
+}
+.hero-badge {
+  display: inline-block; background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22); padding: 5px 14px;
+  border-radius: 20px; font-size: 11.5px; font-weight: 600; color: #e2ecf8; margin-bottom: 14px;
+}
+.hero-banner h2 {
+  font-size: 28px; font-weight: 800; color: var(--mau-vang-nhan);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.hero-sub { max-width: 720px; font-size: 14.5px; font-style: italic; color: #e6effa; }
+
+/* ==================== KHUNG THẺ NỘI DUNG ==================== */
+.main-content { margin-top: -24px; padding-bottom: 36px; }
+.card {
+  background: #ffffff; border-radius: 10px; padding: 22px 24px;
+  margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.section-header {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.section-header h2 { font-size: 19px; color: var(--mau-xanh-chinh); }
+.tag {
+  background: #eef4fb; color: var(--mau-xanh-chinh); font-size: 12.5px;
+  font-weight: 600; padding: 4px 10px; border-radius: 999px;
+}
+
+/* ==================== 1. GIỚI THIỆU ==================== */
+.intro-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.intro-desc p { margin-bottom: 12px; text-align: justify; }
+.intro-highlights { display: flex; flex-direction: column; gap: 12px; }
+.hl-item { background: #f8fafc; border-left: 4px solid var(--mau-xanh-chinh); padding: 12px 14px; border-radius: 6px; }
+.hl-item strong { display: block; color: var(--mau-do-chinh); margin-bottom: 4px; }
+.hl-item span { font-size: 13px; color: #475569; }
+
+/* ==================== 2. BẢNG THÀNH VIÊN ==================== */
+.table-wrap { overflow-x: auto; }
+.member-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.member-table th { background: var(--mau-xanh-chinh); color: #ffffff; padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; }
+.member-table td { padding: 9px 12px; border: 1px solid #cbd5e1; }
+.member-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+/* ==================== 3. BẢN ĐỒ WEBGIS & CHÚ GIẢI ==================== */
+.map-toolbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 12px; background: #f8fafc; padding: 12px 14px; border-radius: 8px;
+  border: 1px solid #e2e8f0; margin-bottom: 14px;
+}
+.tool-left, .tool-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { border: none; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--mau-xanh-chinh); color: #ffffff; }
+.btn-primary:hover { background: var(--mau-do-chinh); }
+.btn-danger { background: #9b1c1f; color: #ffffff; }
+.btn-danger:hover { background: #7c1316; }
+.opacity-box { font-size: 13px; display: flex; align-items: center; gap: 6px; }
+
+.webgis-body { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+#map { height: 500px; width: 100%; border-radius: 8px 8px 0 0; border: 1px solid #cbd5e1; }
+.coord-bar { background: #0f172a; color: #e2e8f0; font-size: 12.5px; padding: 7px 12px; border-radius: 0 0 8px 8px; }
+
+.map-sidebar { display: flex; flex-direction: column; gap: 14px; }
+.side-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+.side-panel h3 { font-size: 14.5px; color: var(--mau-xanh-chinh); margin-bottom: 10px; }
+.info-content { font-size: 13px; color: #334155; }
+
+.legend-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; max-height: 280px; overflow-y: auto; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+.legend-item:hover { background: #e2e8f0; }
+.color-dot { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.25); flex-shrink: 0; }
+
+/* ==================== 3B. TRA CỨU & BẢNG THUỘC TÍNH ==================== */
+.webgis-layout { display: grid; grid-template-columns: 330px 1fr; gap: 16px; align-items: start; }
+.tracuu-panel { background-color: #f8faff; border: 1px solid #dce6f7; border-radius: 8px; padding: 14px; }
+.tracuu-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.tracuu-header h3 { margin: 0; font-size: 16px; color: #0a1b4d; }
+.tracuu-reset { background: none; border: none; color: #9b1c1f; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: underline; padding: 0; }
+.tracuu-input {
+  width: 100%; padding: 9px 11px; border: 1px solid #cfd8e8; border-radius: 6px;
+  font-size: 13.5px; margin-bottom: 8px; background-color: #ffffff; color: var(--mau-chu);
+}
+.tracuu-row, .tracuu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tracuu-actions { margin-bottom: 12px; }
+.tracuu-btn {
+  padding: 9px 8px; border-radius: 6px; border: 1px solid #103a8c;
+  background-color: #ffffff; color: #103a8c; font-size: 13px; font-weight: bold; cursor: pointer;
+}
+.tracuu-btn.primary { background-color: #9b1c1f; border-color: #9b1c1f; color: #ffffff; }
+.tracuu-subhead {
+  display: flex; justify-content: space-between; font-size: 11.5px; font-weight: bold;
+  color: #5a6270; border-top: 1px solid #dce6f7; padding-top: 10px; margin-bottom: 6px;
+}
+.results-list { max-height: 170px; overflow-y: auto; margin-bottom: 12px; }
+.result-item {
+  width: 100%; text-align: left; display: flex; justify-content: space-between;
+  align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 6px;
+  background-color: #ffffff; border: 1px solid #dce6f7; border-radius: 6px; cursor: pointer;
+}
+.result-item:hover, .result-item.selected { border-color: #9b1c1f; background-color: #fdf2f2; }
+.result-title { display: block; font-weight: bold; font-size: 13px; color: #0a1b4d; }
+.result-sub { display: block; font-size: 11.5px; color: #5a6270; }
+.land-badge {
+  background-color: #eef4ff; color: #103a8c; font-weight: bold; font-size: 11.5px;
+  padding: 3px 7px; border-radius: 4px; flex-shrink: 0;
+}
+.selected-info { border-top: 1px solid #dce6f7; padding-top: 10px; }
+.selected-info h4, .info-content h4 {
+  margin: 0 0 8px 0; font-size: 12px; color: #9b1c1f; text-transform: uppercase;
+}
+.parcel-name { font-weight: bold; font-size: 14px; color: #0a1b4d; margin-bottom: 8px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.info-cell { background-color: #ffffff; border: 1px solid #e2e6ee; border-radius: 5px; padding: 6px 8px; }
+.info-cell small { display: block; font-size: 11px; color: #5a6270; }
+.info-cell strong { font-size: 12.5px; color: #222831; word-break: break-word; }
+.empty-msg { font-size: 12.5px; color: #5a6270; line-height: 1.45; }
+
+.bang-thuoctinh { width: 100%; height: 600px; border: 2px solid #103a8c; border-radius: 8px; background-color: #ffffff; overflow: auto; }
+.bang-topbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 10px 14px; background-color: #f8faff; border-bottom: 1px solid #dce6f7;
+  position: sticky; top: 0; left: 0; z-index: 2;
+}
+.bang-topbar b { color: #0a1b4d; font-size: 14px; }
+.bang-pager { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.bang-pager button {
+  padding: 5px 10px; border: 1px solid #103a8c; background-color: #ffffff;
+  color: #103a8c; border-radius: 4px; font-weight: bold; cursor: pointer;
+}
+.bang-pager button:disabled { opacity: 0.45; cursor: default; }
+
+.attr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.attr-table th { background-color: #0a1b4d; color: #ffffff; padding: 9px 10px; text-align: left; white-space: nowrap; }
+.attr-table td { padding: 8px 10px; border-bottom: 1px solid #e2e6ee; white-space: nowrap; }
+.attr-table tbody tr:nth-child(even) { background-color: #f9fbff; }
+.attr-table tbody tr:hover { background-color: #fdf2f2; cursor: pointer; }
+.attr-table tbody tr.active-row { background-color: #e0ecff; }
+
+/* ==================== 4. LIÊN HỆ & CHÂN TRANG ==================== */
+.contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+.contact-info p { margin-bottom: 8px; font-size: 14px; }
+.contact-frame iframe { width: 100%; height: 280px; border: 1px solid #cbd5e1; border-radius: 8px; }
+
+.site-footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 18px 0; font-size: 13px; }
+.site-footer strong { color: #ffffff; }
+
+/* ==================== TỰ CO GIÃN TRÊN ĐIỆN THOẠI ==================== */
+@media (max-width: 900px) {
+  .intro-layout, .webgis-body, .webgis-layout, .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
